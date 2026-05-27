@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #FF3B1D;
+  --black: #111111;
+  --gray-dark: #2B2B2B;
+  --gray-mid: #3A3A3A;
+  --gray-light: #F3F3F3;
+}
+
+html { scroll-behavior: smooth; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #2B2B2B; }
+::-webkit-scrollbar-thumb { background: #FF3B1D; border-radius: 3px; }
+
+.card-clip {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.card-clip-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #FF3B1D;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255,59,29,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,59,29,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s ease forwards; }
+.delay-1 { animation-delay: 0.15s; opacity: 0; }
+.delay-2 { animation-delay: 0.30s; opacity: 0; }
+.delay-3 { animation-delay: 0.45s; opacity: 0; }
+.delay-4 { animation-delay: 0.60s; opacity: 0; }
+
+.btn-red { transition: box-shadow 0.2s ease, transform 0.15s ease; }
+.btn-red:hover {
+  box-shadow: 0 0 24px rgba(255,59,29,0.45);
+  transform: translateY(-1px);
+}
+
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,59,29,0.25);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 22s linear infinite; }
+
+/* Font families */
+.font-heading, [class*="font-heading"] { font-family: 'Barlow Condensed', sans-serif; }
+.font-body, [class*="font-body"] { font-family: 'DM Sans', sans-serif; }
+body { font-family: 'DM Sans', sans-serif; }
